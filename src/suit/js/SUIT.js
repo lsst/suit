@@ -22,7 +22,7 @@ import {
     RUBIN_PRIMARY_TAP_ID,
     RUBIN_DP03_SSO_ID, RUBIN_LIVE_OBSCORE_ID, getAlternateColorScheme, RUBIN_DP1,
     LSST_DP02_SIAV2_DC2_ID, RUBIN_DP1_SIAV2, RUBIN_DP1_SIAV2_ID, RUBIN_PRIMARY_TAP, RUBIN_DP2_SIAV2_ID,
-    RUBIN_DP2_SIAV2
+    RUBIN_DP2_SIAV2, RUBIN_PPDB_TAP_ID, RUBIN_PPDB_TAP
 } from './actions.jsx';
 import {getRubinDCECollectionAttributes, makeRubinDCERegistryRequest} from './RubinInventoryConfig';
 import {RubinLanding, RubinLandingAPI} from './RubinLanding.jsx';
@@ -34,6 +34,7 @@ import APP_ICON from '../html/images/rubin-favicon-transparent-45px.png';
 import './suit.css';
 
 const DP1_AND_DP2= 'Data Preview 1 & 2';
+const PPDB= 'Prompt Product Preview';
 
 const DP0= 'Data Preview 0';
 const OTHER_CAT= 'Other archive searches';
@@ -69,6 +70,9 @@ let props = {
         {label: 'DP2 Images SIAv2', action: RUBIN_DP2_SIAV2_ID, primary:menuItemPrimary, category: DP1_AND_DP2,enabled:menuItemEnabled},
         {label: 'DP1 Images SIAv2', action: RUBIN_DP1_SIAV2_ID, primary:menuItemPrimary, category: DP1_AND_DP2,enabled:menuItemEnabled},
 
+        // PPDB
+        {label: 'Prompt Catalogs', action: 'rubin-catalogs-ppdb', primary:menuItemPrimary, category:PPDB,
+            title: 'Search PPDB catalogs',  enabled:menuItemEnabled},
 
         // Data Preview 0
         {label: 'DP0.2 Images', action: 'rubin-obscore-images-dp0', primary:menuItemPrimary, category: DP0,enabled:menuItemEnabled},
@@ -108,6 +112,9 @@ let props = {
                         groupKey='rubin-catalogs-dp1dp2' name='rubin-catalogs-dp1dp2'
                         layout= {{width: '100%'}}/>,
 
+        <TapSearchPanel lockService={true} lockedServiceName={RUBIN_PPDB_TAP}
+                        groupKey='rubin-catalogs-ppdb' name='rubin-catalogs-ppdb'
+                        layout= {{width: '100%'}}/>,
 
         <SIAv2SearchPanel lockService={true} lockedServiceName={RUBIN_DP2_SIAV2} groupKey={RUBIN_DP2_SIAV2_ID}
                           layout= {{width: '100%'}} lockTitle='DP2 Image Search via SIAv2' name={RUBIN_DP2_SIAV2_ID}/>,
@@ -150,12 +157,14 @@ const alwaysEnabled= [
         'SIAv2Search', 'FileUploadDropDownCmd'];
 
 const defPrimaryMenuList= [
+    'rubin-catalogs-ppdb',
     'rubin-obscore-images-dp1dp2', 'rubin-catalogs-dp1dp2',
     'RubinDataCollections', RUBIN_DP1_IMAGES, LSST_DP02_DC2_SIAV2_IMAGES, LSST_DP02_DC2,
     RUBIN_DP1,
 ];
 
 const defEnabledMenuList= [
+    'rubin-catalogs-ppdb',
     'rubin-obscore-images-dp1dp2', 'rubin-catalogs-dp1dp2',
     'dp02-siav2-images',
     'rubin-obscore-images-dp0', 'rubin-catalogs-dp0',
@@ -189,6 +198,7 @@ if (!props?.template) { // api mode
 
 const tapServices=  [
     makeLsstTapEntry(RUBIN_PRIMARY_TAP_ID, RUBIN_PRIMARY_TAP, 'https://data-int.lsst.cloud/api/tap'),
+    makeLsstTapEntry(RUBIN_PPDB_TAP_ID, RUBIN_PPDB_TAP, 'https://data-int.lsst.cloud/api/ppdbtap'),
     makeLsstTapEntry('RubinDp03SSO', 'LSST DP0.3 SSO', 'https://data-int.lsst.cloud/api/ssotap'),
     ...makeTAPDefaultServicesByName( ['IRSA', 'Gaia', 'CADC', 'MASTImages', 'GAVO', 'HSA', 'NED',
         'VizieR', 'Simbad', 'ExoplanetArchive'])
@@ -302,6 +312,17 @@ let options = {
         [LSST_DP02_SIAV2_DC2_ID]  : {
             targetPanelExampleRow1: ['62, -37', '60.4 -35.1', '4h11m59s -32d51m59s equ j2000', '239.2 -47.6 gal'],
             targetPanelExampleRow2: ['NGC 1532', '(NB: DC2 is a simulated sky, so names are not useful)'],
+        },
+        [RUBIN_PPDB_TAP_ID]  : {
+            // targetPanelExampleRow1: ['250.0 -20.0', '148.5, 2.6'],
+            // targetPanelExampleRow2: ['151.298, 2.387', '149.628, 2.694'],
+            targetPanelExampleRow1: ['52.98, -28.12', '225.1, -40.1'],
+            targetPanelExampleRow2: ['148.51 2.61', '320.1 -15.1'],
+
+
+
+
+
         },
         [RUBIN_DP1_SIAV2_ID] : {
         },
