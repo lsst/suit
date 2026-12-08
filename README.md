@@ -26,6 +26,16 @@ Test builds of `suit` against specific non-release versions of Firefly can be ma
 `gradle -Pfirefly.tag.name=release-2022.1.0 firefly:checkoutFirefly`
 
 This will checkout Firefly at the given tag `release-2022.1.0`.
+Firefly versions that include the Gradle wrapper use `../firefly/gradlew` in place of `gradle`.
+
+To build a Docker image locally against the pinned Firefly, check it out first, then build:
+
+```shell
+../firefly/gradlew firefly:checkoutFirefly
+docker compose build suit
+```
+
+The image is built with `../firefly/docker/Dockerfile`, so checking out first keeps the Dockerfile, JDK and Gradle version in step with the Firefly code being built.
 
 
 ## Local Build Instuctions
