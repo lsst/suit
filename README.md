@@ -21,30 +21,27 @@ However, in a release branch of `suit`, the feature will be used to constrain th
 
 Test builds of `suit` against specific non-release versions of Firefly can be made by creating a `suit` branch in which the `firefly.tag.name` property is set appropriately.
 
-**Examples:**
-
-`gradle -Pfirefly.tag.name=release-2022.1.0 firefly:checkoutFirefly`
-
-This will checkout Firefly at the given tag `release-2022.1.0`.
-Firefly versions that include the Gradle wrapper use `../firefly/gradlew` in place of `gradle`.
-
 To build a Docker image locally against the pinned Firefly, check it out first, then build:
 
 ```shell
-../firefly/gradlew firefly:checkoutFirefly
+git -C ../firefly checkout <firefly.tag.name>      # the tag set in config/app.config, e.g. release-2026.4.1
 docker compose build suit
 ```
 
 The image is built with `../firefly/docker/Dockerfile`, so checking out first keeps the Dockerfile, JDK and Gradle version in step with the Firefly code being built.
+Check Firefly out with git, not with the `firefly:checkoutFirefly` Gradle task: the task depends on the Firefly version currently
+checked out, so it can't run from older Firefly versions, and it discards uncommitted changes in `../firefly`.
 
 
 ## Local Build Instuctions
 
- - Install [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+These are for the current `master`.  To build an older release, use the Docker build above: it brings the JDK and Gradle that release needs.
 
- - Install [Gradle 4.x](https://gradle.org/install/)
+ - Install [JDK 25](https://adoptium.net/)
 
- - Install [Node.js 8.x](https://nodejs.org/en/download/)
+ - Install [Node.js 26](https://nodejs.org/en/download/)
+
+ - No Gradle install is needed: builds run Firefly's Gradle wrapper, `../firefly/gradlew`
 
  - Install [yarn](https://yarnpkg.com/)
 
@@ -64,4 +61,4 @@ The image is built with `../firefly/docker/Dockerfile`, so checking out first ke
  - In a terminal/console/command prompt, enter:
 
         cd suit
-        gradle :suit:warAll
+        ../firefly/gradlew :suit:warAll
