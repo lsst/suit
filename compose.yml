@@ -7,8 +7,7 @@ services:
       dockerfile: firefly/docker/Dockerfile
       args:
         build_dir: suit
-        checkoutFirefly: ${checkoutFirefly:-}
-        target: ${ADDTL_ARGS} -Psso.auth.required=false :suit:warAll    # use this for production build: -Pehcache.multicast.ttl=32 -Psso.auth.required=false suit:checkoutFirefly :suit:warAll
+        target: ${ADDTL_ARGS} -Psso.auth.required=false :suit:warAll    # use this for production build: -Pehcache.multicast.ttl=32 -Psso.auth.required=false :suit:warAll
     ports:
       - "8080:8080"
     env_file:
